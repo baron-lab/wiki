@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Getting your MRI data
+title: Data Organization
 parent: Data Analysis
 nav_order: 6
 ---
@@ -36,3 +36,6 @@ Go to [https://dicom.cfmm.uwo.ca/dm/](https://dicom.cfmm.uwo.ca/dm/) and follow 
 1. Tech will transfer data to the lab's CBS server allocation. This is mounted on baron1 at /srv/bmisrv_baron
 2. The data will be in the folder "cfmm_data" on our CBS data share, which is at /cifs/bmisrv_baron/cfmm_data on most systems
 3. Move the data from cfmm_data to the appropriate long term storage location (likely a trainee specific folder or studyDataRaw)
+
+# Data Organization
+TODO: describe organization. e.g., bids etc.

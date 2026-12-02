@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Using CBS SLurm for MatMRI Reconstruction
-parent: CBS SLURM
+parent: Servers
 nav_order: 1
 ---
 

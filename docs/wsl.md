@@ -10,24 +10,12 @@ Developers can access the power of both Windows and Linux at the same time on a 
 
 ## Warning: Not for casual users
 
-The WSL may be useful for some people, but for most users the CBS remote login will be easier.
+The WSL may be useful for some people, but for most users the CBS remote login will satisfy most linux needs.
 
 ## Enabling the Windows Subsystem for Linux
 
 The WSL is a tool provided by Microsoft to allow developers to run a Linux environment directly on Windows without the need for a virtual machine. Before enabling the WSL, it is recommended that you update your OS to the most recent version of Windows. 
 
-To enable the WSL in Windows, open Powershell as an Administrator and run:
->dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
- 
-Alternatively, in the search bar, search for **Turn Windows features on or off** to open up a GUI that allows you to manually enable the WSL by checking a box.
+Ubuntu is recommended. To setup, see [https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/](https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/)
 
-## Installing Ubuntu (or another Linux distribution)
 
-After enabling the WSL, you can install Linux on Windows. Open the Windows store and search for your preferred distribution. The first time you run a new Linux distribution, a console window will open and you'll be asked to wait a few minutes for installation and setup. All future launches should take less than a second.
- 
-You will then need to set a user account and password for your new Linux distribution. 
- 
-To troubleshoot any errors during installation, consult the documentation:
-[https://learn.microsoft.com/en-us/windows/wsl/install](https://learn.microsoft.com/en-us/windows/wsl/install)
- 
-Once Linux is installed and properly set up, you can install ssh on it and use it to acces baron1 and other servers remotely.

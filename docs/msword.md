@@ -19,3 +19,5 @@ nav_order: 6
 
 4. If you want to cross reference that figure number, first highlight the number you created from the above steps (not including the parentheses), then click bookmark (in the insert ribbon). Choose a descriptive name for your bookmark, like "eq_bvalue". Then, place the text curser where you want the cross reference in the text, and press the cross-reference button, and then select your bookmark.
 
+## References
+Zotero is recommended. This is what CB uses.

@@ -14,9 +14,6 @@ Weekly in Faraday Cage Conference Room. Ask CB to add you to the calendar invite
 - will go to grad club ~ once per month
 - cancellations will be communicated through slack 
 
-# Website 
-[https://www.baronlab.ca/](https://www.baronlab.ca/)
-
 # Printing
 The printer located beside the trainee seating area is at ditto.imaging.robarts.ca. Installation:
 - download drivers for model "e-STUDIO4505AC"
@@ -26,6 +23,9 @@ The printer located beside the trainee seating area is at ditto.imaging.robarts.
 Ask C. Baron to be added to Superlab slack if not yet a member
 
 Turn on notifications for #baronlab and #general
+
+# Reference management
+[Zotero](https://www.zotero.org/) is recommended. It has plug-ins for MS Word integration.
 
 # Servers and data management
 We do most data analysis by remotely logging into servers (see Servers page). All data should be saved onto C. Baron's datashare, which is backed up regularly. This datashare is mounted on all of our servers.
