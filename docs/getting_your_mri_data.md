@@ -76,8 +76,8 @@ This is a tool developed by the Khan lab to automate pulling dicoms from the ser
     - e.g., `pixi run snakemake convert ...`
     - you may want to use the `--notemp` option while setting up and testing to reduce unnecessary rerunning of stages
 
-11. When running the full snakemake pipeline, you may enounter bids validation errors. Read the html report in the results for the fix stage to learn the source of the error.
-    - the fix stage is designed to help solve some of these issue, such as how BIDS requires MT to be split into MTon and MToff files instead of having both in one 4D nifti
+11. When running the full snakemake pipeline, you may enounter bids validation errors (the error shows up in the rule `validate_final`). Look at the file `<fix_stage_results_dir>/qc/bids_validator.json` to learn the source of the error.
+    - the fix stage is designed to help solve some of these issue, such as how BIDS requires MT to be split into MTon and MToff files instead of having both in one 4D nifti. Look at other configuration files for examples.
     - if all else fails, you can add the file prefix to your bidsignore within via the config. e.g.:
       ```
       bidsignore:
@@ -85,27 +85,6 @@ This is a tool developed by the Khan lab to automate pulling dicoms from the ser
       ```
 
 12. Once cfmm2bids has been fully run and you're satisfied with everything, you can delete the contents of the folder you specified for the `download_cache`. If you are continuing to run the pipeline as new subjects come in, you can change the `download_cache` directory to something in `localscratch` (e.g., `/localscratch/tmp_<nameofstudy>`), where it will periodically be deleted automatically
-
-
-### OLD
-1. Easiest to do from CBS server (see Servers page), because everything is pre-installed
-    - containers for cfmm2tar and tar2bids are located in /srv/containers
-2. Use the Khan lab cfmm2tar tool to download the dicoms from the server
-    - Best practice: save the call you're using in a clearly named file in your project directory (e.g., "run_cfmm2tar.sh")
-    - test with a single date (-d flag) before pulling a whole study
-    - use `apptainer run /srv/containers/cfmm2tar_<version>.sif -h` to get help text, where `version` is the version number 
-      - you can check the versions that are available by looking in the /srv/containers directory
-    - Example call: `apptainer run --bind /cifs/baron/studyData/morrow_ADD/dataTar:/dataTar /srv/containers/cfmm2tar_v1.0.0.sif -p 'Morrow^ADD-MRI' /dataTar`
-3. Use the Khan lab "tar2bids" tool to convert the dicoms to NIFTI, organized in the BIDS format
-    - Best practice: save the call you're using in a clearly named file in your project directory (e.g., "run_tar2bids.sh")
-    - call with the no flags for help information. e.g. `apptainer run /srv/containers/tar2bids_v0.3.0.sif`
-    - the rules for naming of files based on the metadata from the scanner can be supplied via a "heuristic" file supplied via the `-h` option
-      - the default one created by the Khan lab will work for most standard scans
-        - our advanced diffusion scans will just be given generic dwi names that do not reflect things like b-tensor encoding or ogse
-      - if you supply a file, it replaces the default, so you'll have to redefine the rules for rest of the scans too
-        - the heuristic is saved in the "code" directory that is outputted, so you can run tar2bids with the default heuristic in a sample subject, then modify the heuristic file it creates
-          - the metadata is saved in a "dicominfo.tsv" file in the same folder, which you can use to create your own rules
-
 
 ## Manual download of Dicoms 
 Go to [https://dicom.cfmm.uwo.ca/dm/](https://dicom.cfmm.uwo.ca/dm/) and follow the directions.
@@ -118,4 +97,4 @@ Go to [https://dicom.cfmm.uwo.ca/dm/](https://dicom.cfmm.uwo.ca/dm/) and follow 
 3. Move the data from cfmm_data to the appropriate long term storage location (likely a trainee specific folder or studyDataRaw)
 
 # Data Organization
-TODO: describe organization. e.g., bids etc.
+TODO: describe organization. e.g., bids etc. Maybe should be a different page that this page links to near the beginning
