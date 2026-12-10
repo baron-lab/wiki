@@ -54,6 +54,7 @@ This is a tool developed by the Khan lab to automate pulling dicoms from the ser
      - e.g., `pixi run snakemake download --configfile config/mouseaging/config_aging_exvivo_15T.yml --cores all --dry-run`
 
 8. Use heudiconv on the tar file in downloads to see what you can use to identify scans in the heuristic. Use the version of heudiconv included in cfmm2bids.
+   - TODO: maybe better to just try running up to convert stage. Nothing may get converted, but it should generate the dicominfo file needed.
    - e.g., `pixi run heudiconv --files /path/to/dicoms.tar -o /localscratch/test -c none -f convertall -s 'test' --bids notop` 
      - for Bruker enhancd dicoms, also add in flags: ` --minmeta --use-enhanced-dicom`
      - for info about all thouse options, use `pixi run heudiconv --help`
