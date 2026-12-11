@@ -50,35 +50,32 @@ This is a tool developed by the Khan lab to automate pulling dicoms from the ser
        ```
 7. Get some data to help build your own heuristic
    - perform only the download stage (see cfmm2bids README for how to do this)
-     - always start with flag `--dry-run` flag, then remove and run for real if thats okay
+     - always start with flag `--dry-run` flag, make sure only one session will be downloaded from terminal output, then remove and run for real if thats okay
      - e.g., `pixi run snakemake download --configfile config/mouseaging/config_aging_exvivo_15T.yml --cores all --dry-run`
+   - perform up to convert stage (again with dry-run first)
+     - e.g., `pixi run snakemake convert --configfile config/mouseaging/config_aging_exvivo_15T.yml --cores all --dry-run`
+     - some scans will likely get missed, but the purpose of this is to get a dicominfo.tsv file to help create a heuristic
 
-8. Use heudiconv on the tar file in downloads to see what you can use to identify scans in the heuristic. Use the version of heudiconv included in cfmm2bids.
-   - TODO: maybe better to just try running up to convert stage. Nothing may get converted, but it should generate the dicominfo file needed.
-   - e.g., `pixi run heudiconv --files /path/to/dicoms.tar -o /localscratch/test -c none -f convertall -s 'test' --bids notop` 
-     - for Bruker enhancd dicoms, also add in flags: ` --minmeta --use-enhanced-dicom`
-     - for info about all thouse options, use `pixi run heudiconv --help`
-       - `-c none` prevents actual conversion to nifti, because for this step all we care about is metadata that it collects.
-     - this will create a file `/localscratch/test/.heudiconv/*/dicominfo.tsv`, which is what you'll use to help create your heuristic.
+8. Look at dicominfo.tsv from convert stage
+   - will be in `<results_convert_directory>/qc/sub-<subject>/ses-<session>/*_dicominfo.tsv`
 
 9. Copy then modify existing heuristic 
    - some heuristic files are located in the heuristics folder of cfmm2bids. start with one for the same system (e.g., bruker or siemens) that has some overlap with the scans you acquired (e.g., dwi, megre, etc).
    - change the heuristic file that your config file uses (via `heuristic`) to your new one
    - there are various fields in the `seqinfo` object in the heuristic file you can access to determine which scan is which (within the `infotodict` function)
-     - the different fields are listed in the top row of the dicominfo.tsv file you created above
+     - the different fields are listed in the top row of the dicominfo.tsv file from the previous step
    - usually the "series_description" flag is the goto field, but there may be dicoms with that repeated, necessitating using that in combination with other fields.
    - considerations for bruker complex data
      - the prepdicom stage will split the dicoms by real and imag channels and update the "image_type" entry in dicominfo.tsv to have either "REAL" or "IMAGINARY" in it. Therefore, your heuristic should search for that to separate real and imaginary nifti files (see baron_mouseaging.py for an example). 
-     - The image_type does not contain "REAL" or "IMAGINARY" in the original complex dicom in the original downloaded .tar, so using these flags also prevents the complex dicom and split dicoms (representing the same scan) both getting flagged for conversion by the heuristic.
    - all your filename keys should include `_run-{item:01d}`, because you never know when a scan might be repeated.
      - also, the double sampling recon requires this (an error will be thrown if not)
 
-10. run up to the convert stage in cfmm2bids to test as you modify/add entries to the heuristic file.
+10. continue to run up to the convert stage in cfmm2bids to test as you modify/add entries to the heuristic file.
     - e.g., `pixi run snakemake convert ...`
     - you may want to use the `--notemp` option while setting up and testing to reduce unnecessary rerunning of stages
 
 11. When running the full snakemake pipeline, you may enounter bids validation errors (the error shows up in the rule `validate_final`). Look at the file `<fix_stage_results_dir>/qc/bids_validator.json` to learn the source of the error.
-    - the fix stage is designed to help solve some of these issue, such as how BIDS requires MT to be split into MTon and MToff files instead of having both in one 4D nifti. Look at other configuration files for examples.
+    - the fix stage is designed to help solve some of these issues, such as how BIDS requires MT to be split into MTon and MToff files instead of having both in one 4D nifti. Look at other configuration files for examples.
     - if all else fails, you can add the file prefix to your bidsignore within via the config. e.g.:
       ```
       bidsignore:
